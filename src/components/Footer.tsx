@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, MessageCircle } from "lucide-react";
+import { Instagram, Facebook, MessageCircle, MapPin, Phone } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const Footer = () => {
   return (
@@ -8,14 +9,22 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="md:col-span-1">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <span className="font-serif text-2xl font-bold text-gold">
-                Silky Haven
-              </span>
+            <Link to="/" className="block mb-4">
+              <img src={logo} alt="Silky Haven Hair" className="h-20 w-auto" />
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
               Premium luxury wigs crafted for effortless confidence. Experience the beauty of high-quality human hair.
             </p>
+            <div className="space-y-2 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-primary" />
+                <span>Bulawayo, Zimbabwe</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-primary" />
+                <a href="tel:+263710427505" className="hover:text-primary transition-colors">+263 71 042 7505</a>
+              </div>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -104,6 +113,13 @@ const Footer = () => {
               Terms of Service
             </Link>
           </div>
+        </div>
+        
+        {/* Watermark */}
+        <div className="text-center mt-8 pt-6 border-t border-border/50">
+          <p className="text-xs text-muted-foreground/60">
+            Made by <span className="font-medium">Voyage Technologies and Solutions</span>
+          </p>
         </div>
       </div>
     </footer>

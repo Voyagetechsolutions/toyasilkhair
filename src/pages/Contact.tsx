@@ -58,7 +58,7 @@ const Contact = () => {
 
               {/* WhatsApp CTA */}
               <a
-                href="https://wa.me/1234567890"
+                href="https://wa.me/263710427505"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block mb-8"
@@ -73,7 +73,7 @@ const Contact = () => {
                         WhatsApp (Fastest Response)
                       </h3>
                       <p className="text-muted-foreground">
-                        Click to chat with us directly
+                        +263 71 042 7505
                       </p>
                     </div>
                   </div>
@@ -97,7 +97,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Phone</h3>
-                    <p className="text-muted-foreground">+1 (234) 567-890</p>
+                    <p className="text-muted-foreground">+263 71 042 7505</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -106,7 +106,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Location</h3>
-                    <p className="text-muted-foreground">Lagos, Nigeria</p>
+                    <p className="text-muted-foreground">Bulawayo, Zimbabwe</p>
                   </div>
                 </div>
               </div>

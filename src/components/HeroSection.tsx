@@ -1,25 +1,27 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ShoppingBag, MessageCircle } from "lucide-react";
-import heroImage from "@/assets/hero-image.jpg";
+import logo from "@/assets/logo.png";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-secondary via-background to-primary/10">
+      {/* Decorative Background Elements */}
       <div className="absolute inset-0 z-0">
-        <img
-          src={heroImage}
-          alt="Luxury wig model with flowing silky hair"
-          className="w-full h-full object-cover object-top"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-transparent" />
+        <div className="absolute top-20 right-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 left-10 w-96 h-96 bg-gold/10 rounded-full blur-3xl" />
       </div>
 
       {/* Content */}
       <div className="container mx-auto px-4 relative z-10 pt-20">
-        <div className="max-w-2xl animate-slide-up">
-          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+        <div className="flex flex-col items-center text-center animate-slide-up">
+          {/* Logo */}
+          <img
+            src={logo}
+            alt="Silky Haven Hair"
+            className="h-48 md:h-64 lg:h-80 w-auto mb-8 drop-shadow-2xl"
+          />
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
             <span className="text-foreground">Luxury Wigs.</span>
             <br />
             <span className="text-gold-gradient">Effortless Confidence.</span>
@@ -34,7 +36,7 @@ const HeroSection = () => {
                 Shop Wigs
               </Button>
             </Link>
-            <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/263710427505" target="_blank" rel="noopener noreferrer">
               <Button variant="whatsapp" size="xl">
                 <MessageCircle className="h-5 w-5" />
                 Order Now

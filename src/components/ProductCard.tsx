@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, ShoppingBag } from "lucide-react";
 
 interface ProductCardProps {
+  id: string;
   name: string;
   image: string;
   price: string;
@@ -10,10 +12,10 @@ interface ProductCardProps {
   length: string;
 }
 
-const ProductCard = ({ name, image, price, originalPrice, texture, length }: ProductCardProps) => {
+const ProductCard = ({ id, name, image, price, originalPrice, texture, length }: ProductCardProps) => {
   return (
     <div className="luxury-card overflow-hidden group">
-      <div className="relative aspect-square overflow-hidden">
+      <Link to={`/product/${id}`} className="block relative aspect-square overflow-hidden">
         <img
           src={image}
           alt={`${name} wig`}
@@ -24,11 +26,13 @@ const ProductCard = ({ name, image, price, originalPrice, texture, length }: Pro
             Sale
           </span>
         )}
-      </div>
+      </Link>
       <div className="p-6">
-        <h3 className="font-serif text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors">
-          {name}
-        </h3>
+        <Link to={`/product/${id}`}>
+          <h3 className="font-serif text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors">
+            {name}
+          </h3>
+        </Link>
         <div className="flex gap-2 mb-3">
           <span className="text-xs bg-secondary px-2 py-1 rounded-full text-muted-foreground">
             {texture}
@@ -44,11 +48,13 @@ const ProductCard = ({ name, image, price, originalPrice, texture, length }: Pro
           )}
         </div>
         <div className="flex gap-2">
-          <Button variant="gold" size="sm" className="flex-1">
-            <ShoppingBag className="h-4 w-4" />
-            Order
-          </Button>
-          <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="flex-1">
+          <Link to={`/product/${id}`} className="flex-1">
+            <Button variant="gold" size="sm" className="w-full">
+              <ShoppingBag className="h-4 w-4" />
+              View
+            </Button>
+          </Link>
+          <a href="https://wa.me/263710427505" target="_blank" rel="noopener noreferrer" className="flex-1">
             <Button variant="whatsapp" size="sm" className="w-full">
               <MessageCircle className="h-4 w-4" />
               WhatsApp

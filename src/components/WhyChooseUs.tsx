@@ -3,8 +3,8 @@ import { Sparkles, Heart, Gift, Shield } from "lucide-react";
 const features = [
   {
     icon: Sparkles,
-    title: "Premium Human Hair",
-    description: "100% virgin human hair that looks and feels natural, with superior quality that lasts.",
+    title: "Premium Synthetic Fibers",
+    description: "High-quality synthetic fibers that look and feel natural, with superior quality that lasts.",
   },
   {
     icon: Heart,

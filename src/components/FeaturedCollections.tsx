@@ -48,7 +48,7 @@ const FeaturedCollections = () => {
             Our <span className="text-gold-gradient">Collections</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Explore our carefully curated selection of premium wigs, crafted from the finest human hair for natural beauty and lasting elegance.
+            Explore our carefully curated selection of premium wigs, crafted from the finest synthetic fibers for natural beauty and lasting elegance.
           </p>
         </div>
 

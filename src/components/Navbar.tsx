@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import CartDrawer from "@/components/CartDrawer";
 import logo from "@/assets/logo.png";
 
 const Navbar = () => {
@@ -45,6 +46,17 @@ const Navbar = () => {
 
           {/* CTA Buttons */}
           <div className="hidden md:flex items-center gap-4">
+            <CartDrawer />
+            <Link to="/pos">
+              <Button variant="outline" size="sm">
+                POS
+              </Button>
+            </Link>
+            <Link to="/admin">
+              <Button variant="outline" size="sm">
+                Admin
+              </Button>
+            </Link>
             <Link to="/shop">
               <Button variant="gold" size="default">
                 <ShoppingBag className="h-4 w-4" />
@@ -85,12 +97,15 @@ const Navbar = () => {
                   {link.name}
                 </Link>
               ))}
-              <Link to="/shop" onClick={() => setIsOpen(false)}>
-                <Button variant="gold" className="w-full mt-2">
-                  <ShoppingBag className="h-4 w-4" />
-                  Shop Now
-                </Button>
-              </Link>
+              <div className="flex gap-2 mt-2">
+                <CartDrawer />
+                <Link to="/shop" onClick={() => setIsOpen(false)} className="flex-1">
+                  <Button variant="gold" className="w-full">
+                    <ShoppingBag className="h-4 w-4" />
+                    Shop Now
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         )}

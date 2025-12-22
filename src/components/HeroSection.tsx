@@ -13,7 +13,7 @@ const HeroSection = () => {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-4 relative z-10 pt-20">
+      <div className="container mx-auto px-4 relative z-20 pt-20">
         <div className="flex flex-col items-center text-center animate-slide-up">
           {/* Logo */}
           <img
@@ -27,7 +27,7 @@ const HeroSection = () => {
             <span className="text-gold-gradient">Effortless Confidence.</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
-            Discover our premium collection of 100% human hair wigs. Crafted for elegance, designed for you.
+            Discover our premium collection of high-quality synthetic wigs. Crafted for elegance, designed for you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link to="/shop">
@@ -36,7 +36,7 @@ const HeroSection = () => {
                 Shop Wigs
               </Button>
             </Link>
-            <a href="https://wa.me/263710427505" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/263774562951" target="_blank" rel="noopener noreferrer">
               <Button variant="whatsapp" size="xl">
                 <MessageCircle className="h-5 w-5" />
                 Order Now

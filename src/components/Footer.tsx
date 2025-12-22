@@ -13,7 +13,7 @@ const Footer = () => {
               <img src={logo} alt="Silky Haven Hair" className="h-20 w-auto" />
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-              Premium luxury wigs crafted for effortless confidence. Experience the beauty of high-quality human hair.
+              Premium luxury wigs crafted for effortless confidence. Experience the beauty of high-quality synthetic fibers.
             </p>
             <div className="space-y-2 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
@@ -22,7 +22,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-primary" />
-                <a href="tel:+263710427505" className="hover:text-primary transition-colors">+263 71 042 7505</a>
+                <a href="tel:+263774562951" className="hover:text-primary transition-colors">+263 77 456 2951</a>
               </div>
             </div>
           </div>
@@ -84,7 +84,7 @@ const Footer = () => {
                 <Facebook className="h-5 w-5" />
               </a>
               <a
-                href="https://wa.me/1234567890"
+                href="https://wa.me/263774562951"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all"

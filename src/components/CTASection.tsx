@@ -19,7 +19,7 @@ const CTASection = () => {
               Browse Collection
             </Button>
           </Link>
-          <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer">
+          <a href="https://wa.me/263774562951" target="_blank" rel="noopener noreferrer">
             <Button variant="whatsapp" size="xl">
               <MessageCircle className="h-5 w-5" />
               Chat on WhatsApp

@@ -21,9 +21,9 @@ const products = [
     texture: "Water Wave",
     length: "22 inches",
     category: "water-wave",
-    description: "Experience the beauty of natural-looking waves with our Luxe Water Wave wig. Made from 100% premium human hair, this wig offers effortless styling and a natural bounce.",
+    description: "Experience the beauty of natural-looking waves with our Luxe Water Wave wig. Made from 100% premium synthetic fibers, this wig offers effortless styling and a natural bounce.",
     specs: {
-      hairType: "100% Human Hair",
+      hairType: "Premium Synthetic Fibers",
       capSize: "Average (22.5 inches)",
       density: "180%",
       laceType: "HD Lace Frontal",
@@ -48,7 +48,7 @@ const products = [
     category: "straight",
     description: "Achieve a sleek, sophisticated look with our Silky Straight wig. The ultra-smooth texture glides beautifully and resists tangling.",
     specs: {
-      hairType: "100% Human Hair",
+      hairType: "Premium Synthetic Fibers",
       capSize: "Average (22.5 inches)",
       density: "200%",
       laceType: "13x4 Lace Frontal",
@@ -73,7 +73,7 @@ const products = [
     category: "bob",
     description: "Timeless elegance meets modern style with our Classic Bob. Perfect for a chic, professional look that's easy to maintain.",
     specs: {
-      hairType: "100% Human Hair",
+      hairType: "Premium Synthetic Fibers",
       capSize: "Average (22.5 inches)",
       density: "150%",
       laceType: "4x4 Lace Closure",
@@ -99,7 +99,7 @@ const products = [
     category: "curly",
     description: "Embrace your bold side with our Volume Curls wig. Full, bouncy curls that make a statement and hold their shape beautifully.",
     specs: {
-      hairType: "100% Human Hair",
+      hairType: "Premium Synthetic Fibers",
       capSize: "Average (22.5 inches)",
       density: "200%",
       laceType: "HD Lace Frontal",
@@ -124,7 +124,7 @@ const products = [
     category: "pixie",
     description: "Short, sassy, and sophisticated. Our Chic Pixie is perfect for those who love a low-maintenance yet high-impact style.",
     specs: {
-      hairType: "100% Human Hair",
+      hairType: "Premium Synthetic Fibers",
       capSize: "Average (22.5 inches)",
       density: "150%",
       laceType: "Full Lace",
@@ -149,7 +149,7 @@ const products = [
     category: "fringe",
     description: "Add a touch of glamour with our Fringe Elegance wig. The soft fringe frames your face beautifully for a romantic look.",
     specs: {
-      hairType: "100% Human Hair",
+      hairType: "Premium Synthetic Fibers",
       capSize: "Average (22.5 inches)",
       density: "180%",
       laceType: "13x6 Lace Frontal",
@@ -174,7 +174,7 @@ const products = [
     category: "water-wave",
     description: "Channel your inner goddess with luxurious deep waves that flow like silk. Extra long for maximum impact.",
     specs: {
-      hairType: "100% Human Hair",
+      hairType: "Premium Synthetic Fibers",
       capSize: "Average (22.5 inches)",
       density: "200%",
       laceType: "HD Lace Frontal",
@@ -199,7 +199,7 @@ const products = [
     category: "straight",
     description: "Ultimate sleekness with our Bone Straight wig. Super long, ultra-smooth, and incredibly luxurious.",
     specs: {
-      hairType: "100% Human Hair",
+      hairType: "Premium Synthetic Fibers",
       capSize: "Average (22.5 inches)",
       density: "200%",
       laceType: "13x4 Lace Frontal",
@@ -323,7 +323,7 @@ const ProductDetail = () => {
                   Add to Order
                 </Button>
                 <a
-                  href={`https://wa.me/263710427505?text=${whatsappMessage}`}
+                  href={`https://wa.me/263774562951?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1"

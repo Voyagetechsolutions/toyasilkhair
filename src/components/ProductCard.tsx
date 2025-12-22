@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { MessageCircle, ShoppingBag } from "lucide-react";
+import { MessageCircle, ShoppingBag, Plus } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
 
 interface ProductCardProps {
   id: string;
@@ -13,6 +14,18 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ id, name, image, price, originalPrice, texture, length }: ProductCardProps) => {
+  const { addItem } = useCart();
+
+  const handleAddToCart = () => {
+    addItem({
+      id,
+      name,
+      image,
+      price: parseFloat(price.replace('$', '')),
+      texture,
+      length,
+    });
+  };
   return (
     <div className="luxury-card overflow-hidden group">
       <Link to={`/product/${id}`} className="block relative aspect-square overflow-hidden">
@@ -48,19 +61,23 @@ const ProductCard = ({ id, name, image, price, originalPrice, texture, length }:
           )}
         </div>
         <div className="flex gap-2">
+          <Button onClick={handleAddToCart} variant="outline" size="sm" className="flex-1">
+            <Plus className="h-4 w-4" />
+            Add to Cart
+          </Button>
           <Link to={`/product/${id}`} className="flex-1">
             <Button variant="gold" size="sm" className="w-full">
               <ShoppingBag className="h-4 w-4" />
               View
             </Button>
           </Link>
-          <a href="https://wa.me/263710427505" target="_blank" rel="noopener noreferrer" className="flex-1">
-            <Button variant="whatsapp" size="sm" className="w-full">
-              <MessageCircle className="h-4 w-4" />
-              WhatsApp
-            </Button>
-          </a>
         </div>
+        <a href="https://wa.me/263774562951" target="_blank" rel="noopener noreferrer" className="w-full mt-2">
+          <Button variant="whatsapp" size="sm" className="w-full">
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp
+          </Button>
+        </a>
       </div>
     </div>
   );

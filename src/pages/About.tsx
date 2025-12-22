@@ -42,7 +42,7 @@ const About = () => {
                 Silky Haven Hair was born from a passion for empowering women to feel beautiful and confident. We understand that hair is more than just an accessory—it's an expression of identity, style, and self-love.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Our journey began with a simple mission: to provide premium quality wigs that look natural, feel comfortable, and inspire confidence. Every wig in our collection is carefully crafted from 100% virgin human hair, ensuring the highest standards of quality and elegance.
+                Our journey began with a simple mission: to provide premium quality wigs that look natural, feel comfortable, and inspire confidence. Every wig in our collection is carefully crafted from high-quality synthetic fibers, ensuring the highest standards of quality and elegance.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 Today, Silky Haven Hair is trusted by thousands of women worldwide who have discovered the transformative power of a perfect wig.
@@ -65,7 +65,7 @@ const About = () => {
               {
                 icon: Award,
                 title: "Quality",
-                description: "Only the finest virgin human hair makes it into our collection.",
+                description: "Only the finest premium synthetic fibers make it into our collection.",
               },
               {
                 icon: Heart,

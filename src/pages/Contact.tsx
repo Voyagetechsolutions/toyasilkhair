@@ -80,7 +80,7 @@ const Contact = () => {
 
               {/* WhatsApp CTA */}
               <a
-                href="https://wa.me/263710427505"
+                href="https://wa.me/263774562951"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block mb-8"

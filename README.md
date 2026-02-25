@@ -1,59 +1,181 @@
-# ToyaSilk hair
+# ToyaSilk Hair - WhatsApp Catalog
 
-## Project info
+A modern web catalog for ToyaSilk hair, featuring WhatsApp-based ordering and product management.
 
-A luxury wig catalog with WhatsApp ordering built with modern web technologies.
+## 🌟 Features
 
-## How can I edit this code?
+- **WhatsApp Ordering** - Customers order directly via WhatsApp with product details
+- **Product Manager** - Easy-to-use interface for adding/editing products
+- **Length Variants** - Support for multiple lengths with different prices
+- **Responsive Design** - Works perfectly on mobile, tablet, and desktop
+- **Social Media Integration** - Links to Instagram and TikTok
+- **LocalStorage Persistence** - Products saved locally (upgradeable to database)
 
-**Use your preferred IDE**
+## 🚀 Quick Start
 
-If you want to work locally using your own IDE, you can clone this repo and push changes.
+### Prerequisites
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Node.js 18+ and npm
+- Git
 
-Follow these steps:
+### Installation
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```bash
+# Clone the repository
+git clone https://github.com/Voyagetechsolutions/toyasilkhair.git
+cd toyasilkhair
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Install dependencies
+npm install
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Visit `http://localhost:5173` to see your catalog.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 📦 Building for Production
 
-**Use GitHub Codespaces**
+```bash
+# Create production build
+npm run build
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Preview production build
+npm run preview
+```
 
-## What technologies are used for this project?
+The build files will be in the `dist` folder.
 
-This project is built with:
+## 🛠️ Product Management
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Adding Products
 
-## How can I deploy this project?
+1. Navigate to `/manage-products`
+2. Click "Add Product"
+3. Upload product image
+4. Fill in product details
+5. Add length variants with prices
+6. Click "Add Product"
 
-You can deploy this project to any hosting service that supports static sites like Netlify, Vercel, or GitHub Pages.
+### Length Variants
 
-Run `npm run build` to create a production build, then upload the `dist` folder to your hosting service.
+Each product can have multiple lengths with different prices:
+- 18 inches - $250
+- 22 inches - $299
+- 26 inches - $349
+- 30 inches - $399
+
+See `LENGTH_VARIANTS_GUIDE.md` for detailed instructions.
+
+## 📱 WhatsApp Integration
+
+When customers checkout, they're redirected to WhatsApp with:
+- Product details
+- Selected length
+- Quantity
+- Total price
+- Product image
+
+**WhatsApp Number:** +263 77 456 2951
+
+## 🎨 Branding
+
+- **Business Name:** ToyaSilk hair
+- **Instagram:** [@toyasilk_hair](https://www.instagram.com/toyasilk_hair/)
+- **TikTok:** [@toyasilkhair](https://www.tiktok.com/@toyasilkhair)
+- **Location:** Bulawayo, Zimbabwe
+
+## 📂 Project Structure
+
+```
+toyasilkhair/
+├── public/              # Static assets
+│   ├── toyasilkhair.png # Logo and favicon
+│   └── ...
+├── src/
+│   ├── components/      # React components
+│   ├── contexts/        # State management
+│   ├── pages/          # Page components
+│   │   ├── Index.tsx   # Homepage
+│   │   ├── Shop.tsx    # Product catalog
+│   │   ├── ProductManager.tsx  # Admin interface
+│   │   └── Checkout.tsx # WhatsApp checkout
+│   └── ...
+├── supabase/           # Database migrations (optional)
+└── ...
+```
+
+## 🔧 Configuration
+
+### Environment Variables
+
+Create a `.env` file:
+
+```env
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_key
+```
+
+### WhatsApp Number
+
+Update in:
+- `src/pages/Checkout.tsx`
+- `src/pages/Contact.tsx`
+- `src/components/Footer.tsx`
+- `src/components/HeroSection.tsx`
+
+## 📖 Documentation
+
+- `PRODUCT_UPLOAD_GUIDE.md` - How to add products with images
+- `LENGTH_VARIANTS_GUIDE.md` - Managing length variants and pricing
+- `QUICK_START.md` - Quick reference for product management
+- `INSTAGRAM_SETUP.md` - Connect to Instagram API (optional)
+
+## 🚢 Deployment
+
+### Netlify
+
+1. Connect your GitHub repository
+2. Build command: `npm run build`
+3. Publish directory: `dist`
+4. Deploy!
+
+### Vercel
+
+1. Import your GitHub repository
+2. Framework: Vite
+3. Build command: `npm run build`
+4. Output directory: `dist`
+5. Deploy!
+
+## 🔄 Upgrading to Database
+
+Currently, products are stored in localStorage. To upgrade to database storage:
+
+1. Set up Neon or Supabase database
+2. Run migrations in `supabase/migrations/`
+3. Update `src/contexts/InventoryContext.tsx` to use database
+4. See `supabase/migrations/20250101000000_create_products_table.sql`
+
+## 🛡️ Tech Stack
+
+- **Frontend:** React 18 + TypeScript
+- **Styling:** Tailwind CSS + shadcn/ui
+- **Build Tool:** Vite
+- **State Management:** React Context
+- **Routing:** React Router
+- **Database:** Neon/Supabase (optional)
+
+## 📝 License
+
+Private - All rights reserved
+
+## 🤝 Support
+
+For support, contact:
+- WhatsApp: +263 77 456 2951
+- Email: hello@toyasilkhair.com
+
+---
+
+**Made by Voyage Technologies and Solutions**

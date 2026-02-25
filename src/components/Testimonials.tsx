@@ -4,7 +4,7 @@ const testimonials = [
   {
     name: "Jessica M.",
     rating: 5,
-    text: "Absolutely stunning quality! The wig looks so natural, and I receive compliments everywhere I go. Silky Haven has transformed my confidence.",
+    text: "Absolutely stunning quality! The wig looks so natural, and I receive compliments everywhere I go. ToyaSilk has transformed my confidence.",
     location: "Lagos, Nigeria",
   },
   {
@@ -30,7 +30,7 @@ const Testimonials = () => {
             What Our <span className="text-gold-gradient">Queens</span> Say
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Join thousands of confident women who have discovered the Silky Haven difference.
+            Join thousands of confident women who have discovered the ToyaSilk difference.
           </p>
         </div>
 

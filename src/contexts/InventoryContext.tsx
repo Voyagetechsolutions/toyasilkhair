@@ -81,7 +81,37 @@ const initialState: InventoryState = {
   lowStockThreshold: 5,
 };
 
+// Load products from localStorage on initialization
+const loadProductsFromStorage = (): Product[] => {
+  try {
+    const stored = localStorage.getItem('toyasilk_products');
+    if (stored) {
+      const products = JSON.parse(stored);
+      // Convert date strings back to Date objects
+      return products.map((p: any) => ({
+        ...p,
+        createdAt: new Date(p.createdAt),
+        updatedAt: new Date(p.updatedAt),
+      }));
+    }
+  } catch (error) {
+    console.error('Error loading products from storage:', error);
+  }
+  return [];
+};
+
+// Save products to localStorage
+const saveProductsToStorage = (products: Product[]) => {
+  try {
+    localStorage.setItem('toyasilk_products', JSON.stringify(products));
+  } catch (error) {
+    console.error('Error saving products to storage:', error);
+  }
+};
+
 const inventoryReducer = (state: InventoryState, action: InventoryAction): InventoryState => {
+  let newState = state;
+
   switch (action.type) {
     case 'ADD_PRODUCT': {
       const newProduct: Product = {
@@ -90,14 +120,16 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
         createdAt: new Date(),
         updatedAt: new Date(),
       };
-      return {
+      newState = {
         ...state,
         products: [...state.products, newProduct],
       };
+      saveProductsToStorage(newState.products);
+      return newState;
     }
-    
+
     case 'UPDATE_PRODUCT': {
-      return {
+      newState = {
         ...state,
         products: state.products.map(product =>
           product.id === action.payload.id
@@ -105,15 +137,19 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
             : product
         ),
       };
+      saveProductsToStorage(newState.products);
+      return newState;
     }
-    
+
     case 'DELETE_PRODUCT': {
-      return {
+      newState = {
         ...state,
         products: state.products.filter(product => product.id !== action.payload),
       };
+      saveProductsToStorage(newState.products);
+      return newState;
     }
-    
+
     case 'UPDATE_STOCK': {
       return {
         ...state,
@@ -124,7 +160,7 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
         ),
       };
     }
-    
+
     case 'ADD_ORDER': {
       const newOrder: Order = {
         ...action.payload,
@@ -132,7 +168,7 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
         createdAt: new Date(),
         updatedAt: new Date(),
       };
-      
+
       // Update stock for each item
       const updatedProducts = state.products.map(product => {
         const orderItem = action.payload.items.find(item => item.productId === product.id);
@@ -145,14 +181,14 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
         }
         return product;
       });
-      
+
       return {
         ...state,
         products: updatedProducts,
         orders: [...state.orders, newOrder],
       };
     }
-    
+
     case 'UPDATE_ORDER': {
       return {
         ...state,
@@ -163,28 +199,28 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
         ),
       };
     }
-    
+
     case 'SET_CURRENT_ORDER': {
       return {
         ...state,
         currentOrder: action.payload,
       };
     }
-    
+
     case 'LOAD_PRODUCTS': {
       return {
         ...state,
         products: action.payload,
       };
     }
-    
+
     case 'LOAD_ORDERS': {
       return {
         ...state,
         orders: action.payload,
       };
     }
-    
+
     default:
       return state;
   }
@@ -209,7 +245,11 @@ interface InventoryContextType {
 const InventoryContext = createContext<InventoryContextType | undefined>(undefined);
 
 export const InventoryProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [state, dispatch] = useReducer(inventoryReducer, initialState);
+  // Initialize state with products from localStorage
+  const [state, dispatch] = useReducer(inventoryReducer, {
+    ...initialState,
+    products: loadProductsFromStorage(),
+  });
 
   const addProduct = (product: Omit<Product, 'id' | 'createdAt' | 'updatedAt'>) => {
     dispatch({ type: 'ADD_PRODUCT', payload: product });
@@ -240,7 +280,7 @@ export const InventoryProvider: React.FC<{ children: ReactNode }> = ({ children 
   };
 
   const getLowStockProducts = () => {
-    return state.products.filter(product => 
+    return state.products.filter(product =>
       product.isActive && product.stock <= state.lowStockThreshold
     );
   };
@@ -256,10 +296,10 @@ export const InventoryProvider: React.FC<{ children: ReactNode }> = ({ children 
   const getTodaysSales = () => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    
+
     return state.orders
-      .filter(order => 
-        order.createdAt >= today && 
+      .filter(order =>
+        order.createdAt >= today &&
         order.paymentStatus === 'paid'
       )
       .reduce((total, order) => total + order.total, 0);

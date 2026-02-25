@@ -37,7 +37,7 @@ const InvoiceGenerator = ({ order, onClose }: InvoiceGeneratorProps) => {
         <body>
           <div class="header">
             <div class="company-info">
-              <div class="logo">SILKY HAVEN HAIR</div>
+              <div class="logo">TOYASILK HAIR</div>
               <p>Premium Luxury Wigs<br>
               Bulawayo, Zimbabwe<br>
               Tel: +263 77 456 2951<br>

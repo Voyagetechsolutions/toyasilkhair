@@ -18,7 +18,7 @@ const HeroSection = () => {
           {/* Logo */}
           <img
             src={logo}
-            alt="Silky Haven Hair"
+            alt="ToyaSilk hair"
             className="h-48 md:h-64 lg:h-80 w-auto mb-8 drop-shadow-2xl"
           />
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
@@ -33,13 +33,13 @@ const HeroSection = () => {
             <Link to="/shop">
               <Button variant="hero" size="xl">
                 <ShoppingBag className="h-5 w-5" />
-                Shop Wigs
+                Browse Catalog
               </Button>
             </Link>
             <a href="https://wa.me/263774562951" target="_blank" rel="noopener noreferrer">
               <Button variant="whatsapp" size="xl">
                 <MessageCircle className="h-5 w-5" />
-                Order Now
+                Order on WhatsApp
               </Button>
             </a>
           </div>

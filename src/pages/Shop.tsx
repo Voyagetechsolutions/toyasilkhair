@@ -32,10 +32,10 @@ const Shop = () => {
       <section className="pt-32 pb-16 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            Shop Our <span className="text-gold-gradient">Collection</span>
+            Browse Our <span className="text-gold-gradient">Catalog</span>
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Discover premium synthetic wigs crafted for elegance and confidence. Each piece is handpicked for quality.
+            Discover premium synthetic wigs crafted for elegance and confidence. Select items and order via WhatsApp.
           </p>
         </div>
       </section>

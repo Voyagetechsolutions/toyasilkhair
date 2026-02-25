@@ -29,7 +29,7 @@ const WhyChooseUs = () => {
       <div className="container mx-auto">
         <div className="text-center mb-12">
           <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-foreground">
-            Why <span className="text-gold-gradient">Silky Haven</span>?
+            Why <span className="text-gold-gradient">ToyaSilk</span>?
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             We believe every woman deserves to feel confident and beautiful. That's why we create wigs that exceed expectations.

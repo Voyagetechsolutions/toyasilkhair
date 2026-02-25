@@ -24,7 +24,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={logo} alt="Silky Haven Hair" className="h-16 w-auto" />
+            <img src={logo} alt="ToyaSilk hair" className="h-16 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -33,11 +33,10 @@ const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
-                  isActive(link.path)
-                    ? "text-primary"
-                    : "text-foreground/70"
-                }`}
+                className={`text-sm font-medium transition-colors hover:text-primary ${isActive(link.path)
+                  ? "text-primary"
+                  : "text-foreground/70"
+                  }`}
               >
                 {link.name}
               </Link>
@@ -47,20 +46,10 @@ const Navbar = () => {
           {/* CTA Buttons */}
           <div className="hidden md:flex items-center gap-4">
             <CartDrawer />
-            <Link to="/pos">
-              <Button variant="outline" size="sm">
-                POS
-              </Button>
-            </Link>
-            <Link to="/admin">
-              <Button variant="outline" size="sm">
-                Admin
-              </Button>
-            </Link>
             <Link to="/shop">
               <Button variant="gold" size="default">
                 <ShoppingBag className="h-4 w-4" />
-                Shop Now
+                Browse Catalog
               </Button>
             </Link>
           </div>
@@ -88,11 +77,10 @@ const Navbar = () => {
                   key={link.path}
                   to={link.path}
                   onClick={() => setIsOpen(false)}
-                  className={`text-base font-medium py-2 transition-colors hover:text-primary ${
-                    isActive(link.path)
-                      ? "text-primary"
-                      : "text-foreground/70"
-                  }`}
+                  className={`text-base font-medium py-2 transition-colors hover:text-primary ${isActive(link.path)
+                    ? "text-primary"
+                    : "text-foreground/70"
+                    }`}
                 >
                   {link.name}
                 </Link>
@@ -102,7 +90,7 @@ const Navbar = () => {
                 <Link to="/shop" onClick={() => setIsOpen(false)} className="flex-1">
                   <Button variant="gold" className="w-full">
                     <ShoppingBag className="h-4 w-4" />
-                    Shop Now
+                    Browse Catalog
                   </Button>
                 </Link>
               </div>

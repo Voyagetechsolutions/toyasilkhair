@@ -14,7 +14,7 @@ const About = () => {
       <section className="pt-32 pb-16 bg-secondary/30">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            About <span className="text-gold-gradient">Silky Haven</span>
+            About <span className="text-gold-gradient">ToyaSilk</span>
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Where luxury meets confidence. Discover our story and mission.
@@ -29,7 +29,7 @@ const About = () => {
             <div className="relative">
               <img
                 src={heroImage}
-                alt="Silky Haven Hair - Our Story"
+                alt="ToyaSilk hair - Our Story"
                 className="rounded-2xl shadow-lg w-full"
               />
               <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/20 rounded-2xl -z-10" />
@@ -101,7 +101,7 @@ const About = () => {
       <section className="section-padding bg-gradient-to-br from-primary/10 via-pink/20 to-secondary">
         <div className="container mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6 text-foreground">
-            Join the Silky Haven Family
+            Join the ToyaSilk Family
           </h2>
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
             Experience the difference of premium quality wigs. Start your transformation today.

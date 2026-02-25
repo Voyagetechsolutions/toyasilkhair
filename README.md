@@ -1,8 +1,8 @@
-# Silky Haven Boutique
+# ToyaSilk hair
 
 ## Project info
 
-A luxury wig boutique website built with modern web technologies.
+A luxury wig catalog with WhatsApp ordering built with modern web technologies.
 
 ## How can I edit this code?
 

@@ -35,7 +35,7 @@ const CartDrawer = () => {
         <SheetHeader>
           <SheetTitle>Shopping Cart ({state.itemCount} items)</SheetTitle>
         </SheetHeader>
-        
+
         <div className="mt-6 space-y-4">
           {state.items.length === 0 ? (
             <div className="text-center py-8">
@@ -43,7 +43,7 @@ const CartDrawer = () => {
               <p className="text-muted-foreground">Your cart is empty</p>
               <Link to="/shop">
                 <Button className="mt-4" variant="gold">
-                  Continue Shopping
+                  Browse Catalog
                 </Button>
               </Link>
             </div>
@@ -101,18 +101,22 @@ const CartDrawer = () => {
                   </div>
                 ))}
               </div>
-              
+
               <div className="border-t pt-4 space-y-4">
                 <div className="flex justify-between items-center text-lg font-semibold">
                   <span>Total:</span>
                   <span>${state.total.toFixed(2)}</span>
                 </div>
-                
+
                 <Link to="/checkout" className="block">
                   <Button className="w-full" variant="gold" size="lg">
-                    Proceed to Checkout
+                    Order via WhatsApp
                   </Button>
                 </Link>
+
+                <p className="text-xs text-center text-muted-foreground">
+                  You'll be redirected to WhatsApp to complete your order
+                </p>
               </div>
             </>
           )}

@@ -7,14 +7,14 @@ import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { 
-  Search, 
-  Plus, 
-  Minus, 
-  Trash2, 
-  ShoppingCart, 
-  CreditCard, 
-  Banknote, 
+import {
+  Search,
+  Plus,
+  Minus,
+  Trash2,
+  ShoppingCart,
+  CreditCard,
+  Banknote,
   Smartphone,
   Printer,
   User,
@@ -40,7 +40,7 @@ const POS = () => {
 
   const filteredProducts = inventory.products.filter(product => {
     const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         product.sku.toLowerCase().includes(searchTerm.toLowerCase());
+      product.sku.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
     return matchesSearch && matchesCategory && product.isActive && product.stock > 0;
   });
@@ -73,7 +73,7 @@ const POS = () => {
 
   const handleCheckout = async () => {
     const { subtotal, tax, total } = calculateTotal();
-    
+
     const orderItems = cart.items.map(item => ({
       productId: item.id,
       name: item.name,
@@ -109,7 +109,7 @@ const POS = () => {
     setCustomerInfo({ firstName: '', lastName: '', phone: '', email: '' });
     setCashReceived(0);
     setIsCheckoutOpen(false);
-    
+
     // Print receipt
     printReceipt(order);
   };
@@ -134,7 +134,7 @@ const POS = () => {
         </head>
         <body>
           <div class="header">
-            <h2>SILKY HAVEN HAIR</h2>
+            <h2>TOYASILK HAIR</h2>
             <p>Bulawayo, Zimbabwe</p>
             <p>Tel: +263 77 456 2951</p>
           </div>
@@ -394,38 +394,38 @@ const POS = () => {
                     <DialogHeader>
                       <DialogTitle>Complete Sale</DialogTitle>
                     </DialogHeader>
-                    
+
                     <Tabs defaultValue="payment" className="w-full">
                       <TabsList className="grid w-full grid-cols-2">
                         <TabsTrigger value="customer">Customer</TabsTrigger>
                         <TabsTrigger value="payment">Payment</TabsTrigger>
                       </TabsList>
-                      
+
                       <TabsContent value="customer" className="space-y-4">
                         <div className="grid grid-cols-2 gap-4">
                           <Input
                             placeholder="First Name"
                             value={customerInfo.firstName}
-                            onChange={(e) => setCustomerInfo({...customerInfo, firstName: e.target.value})}
+                            onChange={(e) => setCustomerInfo({ ...customerInfo, firstName: e.target.value })}
                           />
                           <Input
                             placeholder="Last Name"
                             value={customerInfo.lastName}
-                            onChange={(e) => setCustomerInfo({...customerInfo, lastName: e.target.value})}
+                            onChange={(e) => setCustomerInfo({ ...customerInfo, lastName: e.target.value })}
                           />
                         </div>
                         <Input
                           placeholder="Phone Number"
                           value={customerInfo.phone}
-                          onChange={(e) => setCustomerInfo({...customerInfo, phone: e.target.value})}
+                          onChange={(e) => setCustomerInfo({ ...customerInfo, phone: e.target.value })}
                         />
                         <Input
                           placeholder="Email (optional)"
                           value={customerInfo.email}
-                          onChange={(e) => setCustomerInfo({...customerInfo, email: e.target.value})}
+                          onChange={(e) => setCustomerInfo({ ...customerInfo, email: e.target.value })}
                         />
                       </TabsContent>
-                      
+
                       <TabsContent value="payment" className="space-y-4">
                         <div className="grid grid-cols-2 gap-2">
                           <Button

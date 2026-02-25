@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import React, { createContext, useContext, useReducer, useEffect, ReactNode } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 
 export interface Product {
   id: string;
@@ -61,10 +62,12 @@ interface InventoryState {
   orders: Order[];
   currentOrder: Order | null;
   lowStockThreshold: number;
+  loading: boolean;
 }
 
 type InventoryAction =
-  | { type: 'ADD_PRODUCT'; payload: Omit<Product, 'id' | 'createdAt' | 'updatedAt'> }
+  | { type: 'SET_PRODUCTS'; payload: Product[] }
+  | { type: 'ADD_PRODUCT'; payload: Product }
   | { type: 'UPDATE_PRODUCT'; payload: Product }
   | { type: 'DELETE_PRODUCT'; payload: string }
   | { type: 'UPDATE_STOCK'; payload: { productId: string; quantity: number } }
@@ -72,85 +75,43 @@ type InventoryAction =
   | { type: 'UPDATE_ORDER'; payload: Order }
   | { type: 'SET_CURRENT_ORDER'; payload: Order | null }
   | { type: 'LOAD_PRODUCTS'; payload: Product[] }
-  | { type: 'LOAD_ORDERS'; payload: Order[] };
+  | { type: 'LOAD_ORDERS'; payload: Order[] }
+  | { type: 'SET_LOADING'; payload: boolean };
 
 const initialState: InventoryState = {
   products: [],
   orders: [],
   currentOrder: null,
   lowStockThreshold: 5,
-};
-
-// Load products from localStorage on initialization
-const loadProductsFromStorage = (): Product[] => {
-  try {
-    const stored = localStorage.getItem('toyasilk_products');
-    if (stored) {
-      const products = JSON.parse(stored);
-      // Convert date strings back to Date objects
-      return products.map((p: any) => ({
-        ...p,
-        createdAt: new Date(p.createdAt),
-        updatedAt: new Date(p.updatedAt),
-      }));
-    }
-  } catch (error) {
-    console.error('Error loading products from storage:', error);
-  }
-  return [];
-};
-
-// Save products to localStorage
-const saveProductsToStorage = (products: Product[]) => {
-  try {
-    localStorage.setItem('toyasilk_products', JSON.stringify(products));
-  } catch (error) {
-    console.error('Error saving products to storage:', error);
-  }
+  loading: true,
 };
 
 const inventoryReducer = (state: InventoryState, action: InventoryAction): InventoryState => {
-  let newState = state;
-
   switch (action.type) {
-    case 'ADD_PRODUCT': {
-      const newProduct: Product = {
-        ...action.payload,
-        id: Date.now().toString(),
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      };
-      newState = {
-        ...state,
-        products: [...state.products, newProduct],
-      };
-      saveProductsToStorage(newState.products);
-      return newState;
-    }
+    case 'SET_LOADING':
+      return { ...state, loading: action.payload };
 
-    case 'UPDATE_PRODUCT': {
-      newState = {
+    case 'SET_PRODUCTS':
+      return { ...state, products: action.payload, loading: false };
+
+    case 'ADD_PRODUCT':
+      return { ...state, products: [...state.products, action.payload] };
+
+    case 'UPDATE_PRODUCT':
+      return {
         ...state,
         products: state.products.map(product =>
-          product.id === action.payload.id
-            ? { ...action.payload, updatedAt: new Date() }
-            : product
+          product.id === action.payload.id ? action.payload : product
         ),
       };
-      saveProductsToStorage(newState.products);
-      return newState;
-    }
 
-    case 'DELETE_PRODUCT': {
-      newState = {
+    case 'DELETE_PRODUCT':
+      return {
         ...state,
         products: state.products.filter(product => product.id !== action.payload),
       };
-      saveProductsToStorage(newState.products);
-      return newState;
-    }
 
-    case 'UPDATE_STOCK': {
+    case 'UPDATE_STOCK':
       return {
         ...state,
         products: state.products.map(product =>
@@ -159,9 +120,8 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
             : product
         ),
       };
-    }
 
-    case 'ADD_ORDER': {
+    case 'ADD_ORDER':
       const newOrder: Order = {
         ...action.payload,
         id: `ORD-${Date.now()}`,
@@ -169,7 +129,6 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
         updatedAt: new Date(),
       };
 
-      // Update stock for each item
       const updatedProducts = state.products.map(product => {
         const orderItem = action.payload.items.find(item => item.productId === product.id);
         if (orderItem) {
@@ -187,9 +146,8 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
         products: updatedProducts,
         orders: [...state.orders, newOrder],
       };
-    }
 
-    case 'UPDATE_ORDER': {
+    case 'UPDATE_ORDER':
       return {
         ...state,
         orders: state.orders.map(order =>
@@ -198,28 +156,15 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
             : order
         ),
       };
-    }
 
-    case 'SET_CURRENT_ORDER': {
-      return {
-        ...state,
-        currentOrder: action.payload,
-      };
-    }
+    case 'SET_CURRENT_ORDER':
+      return { ...state, currentOrder: action.payload };
 
-    case 'LOAD_PRODUCTS': {
-      return {
-        ...state,
-        products: action.payload,
-      };
-    }
+    case 'LOAD_PRODUCTS':
+      return { ...state, products: action.payload };
 
-    case 'LOAD_ORDERS': {
-      return {
-        ...state,
-        orders: action.payload,
-      };
-    }
+    case 'LOAD_ORDERS':
+      return { ...state, orders: action.payload };
 
     default:
       return state;
@@ -228,11 +173,11 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
 
 interface InventoryContextType {
   state: InventoryState;
-  addProduct: (product: Omit<Product, 'id' | 'createdAt' | 'updatedAt'>) => void;
-  updateProduct: (product: Product) => void;
-  deleteProduct: (id: string) => void;
+  addProduct: (product: Omit<Product, 'id' | 'createdAt' | 'updatedAt'>) => Promise<void>;
+  updateProduct: (product: Product) => Promise<void>;
+  deleteProduct: (id: string) => Promise<void>;
   updateStock: (productId: string, quantity: number) => void;
-  addOrder: (order: Omit<Order, 'id' | 'createdAt' | 'updatedAt'>) => void;
+  addOrder: (order: Omit<Order, 'id' | 'createdAt' | 'updatedAt'>) => Order;
   updateOrder: (order: Order) => void;
   setCurrentOrder: (order: Order | null) => void;
   getLowStockProducts: () => Product[];
@@ -240,27 +185,139 @@ interface InventoryContextType {
   getOrderById: (id: string) => Order | undefined;
   getTodaysSales: () => number;
   getOrdersByStatus: (status: Order['status']) => Order[];
+  refreshProducts: () => Promise<void>;
 }
 
 const InventoryContext = createContext<InventoryContextType | undefined>(undefined);
 
 export const InventoryProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  // Initialize state with products from localStorage
-  const [state, dispatch] = useReducer(inventoryReducer, {
-    ...initialState,
-    products: loadProductsFromStorage(),
-  });
+  const [state, dispatch] = useReducer(inventoryReducer, initialState);
 
-  const addProduct = (product: Omit<Product, 'id' | 'createdAt' | 'updatedAt'>) => {
-    dispatch({ type: 'ADD_PRODUCT', payload: product });
+  // Load products from Supabase on mount
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
+  const loadProducts = async () => {
+    try {
+      dispatch({ type: 'SET_LOADING', payload: true });
+
+      const { data, error } = await supabase
+        .from('products')
+        .select('*')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      const products: Product[] = (data || []).map(p => ({
+        id: p.id,
+        name: p.name,
+        image: p.image,
+        price: p.price,
+        cost: 0,
+        texture: p.texture,
+        length: p.length,
+        category: p.category,
+        stock: 999,
+        sku: p.sku,
+        description: p.description || '',
+        isActive: p.is_active,
+        createdAt: new Date(p.created_at),
+        updatedAt: new Date(p.updated_at),
+      }));
+
+      dispatch({ type: 'SET_PRODUCTS', payload: products });
+    } catch (error) {
+      console.error('Error loading products:', error);
+      dispatch({ type: 'SET_LOADING', payload: false });
+    }
   };
 
-  const updateProduct = (product: Product) => {
-    dispatch({ type: 'UPDATE_PRODUCT', payload: product });
+  const addProduct = async (product: Omit<Product, 'id' | 'createdAt' | 'updatedAt'>) => {
+    try {
+      const { data, error } = await supabase
+        .from('products')
+        .insert({
+          name: product.name,
+          sku: product.sku,
+          category: product.category,
+          texture: product.texture,
+          length: product.length,
+          price: product.price,
+          description: product.description,
+          image: product.image,
+          is_active: product.isActive,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      const newProduct: Product = {
+        id: data.id,
+        name: data.name,
+        image: data.image,
+        price: data.price,
+        cost: 0,
+        texture: data.texture,
+        length: data.length,
+        category: data.category,
+        stock: 999,
+        sku: data.sku,
+        description: data.description || '',
+        isActive: data.is_active,
+        createdAt: new Date(data.created_at),
+        updatedAt: new Date(data.updated_at),
+      };
+
+      dispatch({ type: 'ADD_PRODUCT', payload: newProduct });
+    } catch (error) {
+      console.error('Error adding product:', error);
+      throw error;
+    }
   };
 
-  const deleteProduct = (id: string) => {
-    dispatch({ type: 'DELETE_PRODUCT', payload: id });
+  const updateProduct = async (product: Product) => {
+    try {
+      const { error } = await supabase
+        .from('products')
+        .update({
+          name: product.name,
+          sku: product.sku,
+          category: product.category,
+          texture: product.texture,
+          length: product.length,
+          price: product.price,
+          description: product.description,
+          image: product.image,
+          is_active: product.isActive,
+        })
+        .eq('id', product.id);
+
+      if (error) throw error;
+
+      dispatch({ type: 'UPDATE_PRODUCT', payload: product });
+    } catch (error) {
+      console.error('Error updating product:', error);
+      throw error;
+    }
+  };
+
+  const deleteProduct = async (id: string) => {
+    try {
+      const { error } = await supabase
+        .from('products')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+
+      dispatch({ type: 'DELETE_PRODUCT', payload: id });
+    } catch (error) {
+      console.error('Error deleting product:', error);
+      throw error;
+    }
   };
 
   const updateStock = (productId: string, quantity: number) => {
@@ -268,7 +325,14 @@ export const InventoryProvider: React.FC<{ children: ReactNode }> = ({ children 
   };
 
   const addOrder = (order: Omit<Order, 'id' | 'createdAt' | 'updatedAt'>) => {
+    const newOrder: Order = {
+      ...order,
+      id: `ORD-${Date.now()}`,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
     dispatch({ type: 'ADD_ORDER', payload: order });
+    return newOrder;
   };
 
   const updateOrder = (order: Order) => {
@@ -309,6 +373,10 @@ export const InventoryProvider: React.FC<{ children: ReactNode }> = ({ children 
     return state.orders.filter(order => order.status === status);
   };
 
+  const refreshProducts = async () => {
+    await loadProducts();
+  };
+
   return (
     <InventoryContext.Provider value={{
       state,
@@ -324,6 +392,7 @@ export const InventoryProvider: React.FC<{ children: ReactNode }> = ({ children 
       getOrderById,
       getTodaysSales,
       getOrdersByStatus,
+      refreshProducts,
     }}>
       {children}
     </InventoryContext.Provider>

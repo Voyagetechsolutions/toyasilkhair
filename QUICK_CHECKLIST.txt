@@ -1,0 +1,89 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║              TOYASILK HAIR - SETUP CHECKLIST                 ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────┐
+│ CRITICAL: DATABASE MIGRATION (2 MINUTES)                     │
+└──────────────────────────────────────────────────────────────┘
+
+☐ 1. Open START_HERE.md and read overview
+☐ 2. Open MIGRATION_QUICK_START.md
+☐ 3. Go to Supabase dashboard
+☐ 4. Open SQL Editor
+☐ 5. Copy COMBINED_MIGRATION.sql
+☐ 6. Paste and run in Supabase
+☐ 7. Verify 3 tables created
+
+┌──────────────────────────────────────────────────────────────┐
+│ TESTING (5 MINUTES)                                          │
+└──────────────────────────────────────────────────────────────┘
+
+☐ 8. Add test product on computer
+☐ 9. Open website on phone
+☐ 10. Verify product appears on phone
+☐ 11. Edit product on phone
+☐ 12. Verify changes on computer
+☐ 13. Test WhatsApp checkout
+
+┌──────────────────────────────────────────────────────────────┐
+│ ADD PRODUCTS (30 MINUTES)                                    │
+└──────────────────────────────────────────────────────────────┘
+
+☐ 14. Go to /manage-products
+☐ 15. Add first real product
+☐ 16. Add product image
+☐ 17. Add length variants
+☐ 18. Set prices
+☐ 19. Repeat for all products
+
+┌──────────────────────────────────────────────────────────────┐
+│ FINAL CHECKS                                                 │
+└──────────────────────────────────────────────────────────────┘
+
+☐ 20. Test on mobile device
+☐ 21. Test on tablet
+☐ 22. Test WhatsApp link
+☐ 23. Check Instagram link
+☐ 24. Check TikTok link
+☐ 25. Share with friend for feedback
+
+┌──────────────────────────────────────────────────────────────┐
+│ OPTIONAL IMPROVEMENTS                                        │
+└──────────────────────────────────────────────────────────────┘
+
+☐ Optimize logo file size
+☐ Add more product photos
+☐ Set up authentication
+☐ Connect Instagram API
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║  WEBSITE: https://toyasilkhair.vercel.app                   ║
+║  WHATSAPP: +263 77 456 2951                                 ║
+║  INSTAGRAM: @toyasilk_hair                                  ║
+║  TIKTOK: @toyasilkhair                                      ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+CURRENT STATUS: ⚠️ MIGRATION REQUIRED
+NEXT STEP: Open START_HERE.md
+
+═══════════════════════════════════════════════════════════════
+
+QUICK LINKS:
+
+📖 START_HERE.md - Overview and action plan
+🚀 MIGRATION_QUICK_START.md - Step-by-step migration
+⚠️ ACTION_REQUIRED.md - Why migration is critical
+📚 MIGRATION_EXPLAINED.md - Simple explanation
+✅ SETUP_CHECKLIST.md - Detailed checklist
+📋 CONTEXT_TRANSFER_SUMMARY.md - Complete summary
+
+═══════════════════════════════════════════════════════════════
+
+REMEMBER: The migration is quick, safe, and essential!
+Without it, products only show on one device.
+
+═══════════════════════════════════════════════════════════════
